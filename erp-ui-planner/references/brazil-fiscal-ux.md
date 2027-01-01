@@ -47,11 +47,11 @@ Formulários fiscais ficam inusáveis quando mostram 25 colunas tributárias de 
 
 ## 4. Tradução Acionável de Rejeições SEFAZ e Lotes
 
-- Nunca mostrar apenas XML bruto ou código seco (`Rejeição 528`).
+- Nunca mostrar apenas XML bruto, payload de API, código HTTP ou código seco (`Rejeição 528`).
 - Padrão de cartão de rejeição:
   1. **Resumo humano:** *"ICMS do item #4 não confere com a base de cálculo."*
   2. **Ação direta:** botão *"Ir para Item #4 → Aba ICMS"* que abre e foca o campo culpado.
-  3. **Detalhes técnicos (recolhido):** código SEFAZ, protocolo, XML de envio/retorno e
+  3. **Detalhes técnicos (recolhido por padrão):** código SEFAZ, protocolo, XML de envio/retorno e
      botão *"Copiar diagnóstico para suporte"*.
 - **Faturamento/Transmissão em lote:** fila assíncrona com status individual por nota
   (`Autorizada`, `Rejeitada`, `Em processamento`), botão de *retry* apenas nas

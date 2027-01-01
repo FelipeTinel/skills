@@ -102,6 +102,34 @@ Baseadas nas 4 tarefas de tabela do NN/g (encontrar, comparar, ver/editar, agir)
   leitura para scanners HID (USB/Bluetooth que enviam `Enter` ao final) e feedback
   visual/sonoro imediato de leitura válida vs. divergente.
 
+### Linguagem de Negócio (Sem Dados Técnicos / API) e Placeholders
+A interface é feita para o funcionário que opera o ERP 8h/dia, não para quem
+programou o sistema:
+- **Proibido expor na UI principal:**
+  - Rotas, URLs ou nomes de endpoints (`/api/orders`, `POST`, `PATCH`).
+  - Códigos HTTP crus ou termos de protocolo (`401`, `403`, `409 Conflict`, `500`, `timeout`, `etag`, `cursor`, `payload`, `idempotency_key`, `version`).
+  - Nomes crus de tabelas/colunas/enums do banco ou API (`snake_case`, `order_status_id`, `legacy_code`, `null`, `undefined`, UUIDs/hashes técnicos sem uso operacional).
+  - Stack traces, JSON bruto ou mensagens técnicas de validação de biblioteca.
+- **Como escrever:** traduza sempre para o efeito prático na rotina do funcionário
+  (*"Não foi possível salvar porque outra pessoa alterou este pedido. Compare as
+  mudanças para decidir o que manter."*, *"Sem permissão para cancelar pedidos.
+  Peça ao supervisor."*). Se houver necessidade real de suporte técnico (ex.:
+  erro inesperado ou rejeição fiscal), mantenha **um bloco recolhido por padrão**
+  (*"Detalhes técnicos para suporte"* / *"Copiar código para suporte"*).
+- **Placeholders de caixas de texto e inputs:**
+  - **Nunca** usar termos como `"exemplo"`, `"Exemplo:"`, `"Ex.:"`, `"ex.:"` ou
+    `"por exemplo"` no texto de placeholder.
+  - Use **valores plausíveis diretos**, **máscaras de formato** ou **instruções
+    objetivas** (lembrando que placeholder nunca substitui o *label* no topo):
+
+| Evitar | Usar |
+| :--- | :--- |
+| `Ex.: Dipirona 500mg` | `Dipirona 500mg` ou `Nome do produto` |
+| `Exemplo: 12.345.678/0001-90` | `00.000.000/0000-00` |
+| `Ex.: Buscar por nome ou CPF` | `Buscar por nome ou CPF` |
+| `Ex.: Rua das Flores, 123` | `Rua das Flores, 123` ou `Logradouro e número` |
+| `Exemplo: joao@empresa.com.br` | `nome@empresa.com.br` |
+
 ---
 
 ## 4. Estados de UI Obrigatórios (Fora do Caminho Feliz)
@@ -113,8 +141,9 @@ na implementação):
 - **Empty State inicial vs. Zero-Filter State:** diferenciar *"ainda não há
   cadastros"* (CTA de criação/importação) de *"nenhum item com os filtros ativos"*
   (CTA direto *"Limpar filtros"*).
-- **Error State recuperável:** mensagem clara + botão *"Tentar novamente"* sem
-  limpar filtros nem destruir rascunhos abertos.
+- **Error State recuperável:** mensagem clara em linguagem de negócio (sem
+  detalhes de API, endpoints ou códigos HTTP crus) + botão *"Tentar novamente"*
+  sem limpar filtros nem destruir rascunhos abertos.
 - **Read-Only / Sem permissão:** indicar de forma clara qual permissão ou papel
   impede a edição/ação.
 

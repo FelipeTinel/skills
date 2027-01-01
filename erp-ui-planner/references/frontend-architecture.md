@@ -97,7 +97,7 @@ type ListResponse<T> = {
 ```
 
 ### Erros Estruturados & Concorrência Otimista
-- **Validação e Regras Fiscais:** retornar `{ code, severity: 'error' | 'warning', fieldPath?, itemIndex?, userMessage, technicalDetail? }` para alimentar o *Sticky Error Summary* e focar o campo/item exato.
+- **Validação e Regras Fiscais:** retornar `{ code, severity: 'error' | 'warning', fieldPath?, itemIndex?, userMessage, technicalDetail? }` para alimentar o *Sticky Error Summary* e focar o campo/item exato. Na interface, exibir apenas `userMessage` ao funcionário; `code` e `technicalDetail` ficam ocultos ou recolhidos apenas para suporte.
 - **Concorrência (`409 Conflict`):** enviar `version` (ou `If-Match` / `updatedAt`) no `PUT/PATCH`. Em conflito, o backend retorna o estado atual para o frontend abrir o **Modal de Diff/Conflito**.
 - **Idempotência:** enviar `Idempotency-Key` em ações irreversíveis ou financeiras/fiscais (emitir NF-e, aprovar pagamento, importar lote).
 

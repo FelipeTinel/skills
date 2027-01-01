@@ -37,7 +37,8 @@ executado por agentes de código em qualquer ERP vertical. Se já existir
 ### Módulo: [Nome]
 - **List Report / Worklist:** colunas (tipo, alinhamento, `tabular-nums`, sticky), filtros padrão, visões salvas iniciais, ordenação default, bulk actions permitidas e atalhos de teclado.
 - **Object Page:** fatos-chave do Header, etapas do BPF, seções/abas, regras de validação (hard vs. soft warnings), campos com *progressive disclosure*, draft/autosave e *Chatter*/Audit Log.
-- **Estados de UI:** *Loading/Skeleton*, *Empty State* inicial, *Zero-filter* (com CTA *"Limpar filtros"*), *Error State* com *retry* e modo *Read-only* sem permissão.
+- **Estados de UI:** *Loading/Skeleton*, *Empty State* inicial, *Zero-filter* (com CTA *"Limpar filtros"*), *Error State* com *retry* (em linguagem de negócio, sem dados de API/HTTP crus) e modo *Read-only* sem permissão.
+- **Linguagem da Interface e Placeholders:** confirmar que rótulos, mensagens, alertas e erros não exibem dados de API/técnicos (detalhes só recolhidos para suporte) e que placeholders de inputs/buscas não usam `"exemplo"` / `"Ex.:"` (usam valores plausíveis, máscaras ou instruções curtas).
 - **Inputs Críticos & Hardware:** CPF/CNPJ (incluindo alfanumérico), moeda BR, datas `YYYY-MM-DD` e fluxo de scanner HID/tablet (quando aplicável).
 - **Regras Fiscais / Regulatórias do Módulo:** *(omitir se não aplicável)*
 - **Fluxo de Importação/Migração do Módulo:** colunas obrigatórias, chave de deduplicação e `legacy_code`. *(omitir se não aplicável)*

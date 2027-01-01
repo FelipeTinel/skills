@@ -122,6 +122,21 @@ Para cada módulo planejado, especifique de forma implementável:
   *draft*, resolução de conflito concorrente, inputs BR (CNPJ numérico/alfanumérico,
   CPF, CEP, moeda com colagem `1.234,56`, datas `YYYY-MM-DD` sem bug de timezone)
   e modo galpão/leitor HID quando aplicável.
+- **Linguagem da Interface (Copy & Placeholders):**
+  - **Zero vazamento técnico/API:** nunca exibir no design (rótulos, subtítulos,
+    badges, tooltips, modais, toasts ou mensagens de erro) informações de API ou
+    termos técnicos que o funcionário não entende (endpoints, métodos/status
+    HTTP crus como `409`/`500`, nomes de colunas em `snake_case`, UUIDs, JSON,
+    stack traces, `version`, `cursor`, `etag`, `idempotency_key`). Traduza tudo
+    para linguagem de negócio clara; diagnóstico técnico (quando indispensável
+    para suporte, ex.: rejeição SEFAZ) fica **recolhido/oculto** em área
+    separada (*"Detalhes para suporte"*).
+  - **Placeholders sem "exemplo":** nunca usar `"exemplo"`, `"Exemplo:"`,
+    `"Ex.:"`, `"ex.:"` ou `"por exemplo"` em placeholders de caixas de texto,
+    inputs ou campos de busca. Use valores plausíveis diretos (ex.:
+    `Dipirona 500mg`, `Maria Souza`), máscara de formato (`00.000.000/0000-00`,
+    `00000-000`, `R$ 0,00`) ou instrução curta e objetiva (`Buscar por nome,
+    SKU ou lote`).
 - **Estados de UI Obrigatórios:** especificar *Loading/Skeleton*, *Empty State*
   inicial vs. *Zero-filter* (com botão *"Limpar filtros"*), *Error State* com
   *retry* preservando contexto e *Read-only* sem permissão.
@@ -154,6 +169,8 @@ Verifique todos os itens abaixo antes de considerar o planejamento pronto:
 - [ ] Toda listagem prevê paginação, ordenação e filtros *server-side* + URL state.
 - [ ] Todo campo numérico/monetário usa `tabular-nums`, alinhamento à direita e unidade no cabeçalho.
 - [ ] Fluxo principal de entrada de dados opera 100% pelo teclado sem colisão com atalhos do browser (com *Cheat Sheet* `Shift+?`).
+- [ ] A interface não expõe informações de API, endpoints, códigos HTTP, nomes crus de banco ou jargões técnicos incompreensíveis para o funcionário (detalhes técnicos, quando necessários, ficam recolhidos apenas para suporte).
+- [ ] Nenhum placeholder de caixa de texto/input/busca contém termos como `"exemplo"`, `"Exemplo:"`, `"Ex.:"`, `"ex.:"` ou `"por exemplo"` (usam valores plausíveis diretos, máscaras de formato ou instruções objetivas).
 - [ ] Todo módulo especifica os estados *Loading/Skeleton*, *Empty* inicial, *Zero-filter*, *Erro com retry* e *Read-only*.
 - [ ] *(Se houver módulo fiscal)* Nenhum documento fiscal emitido possui botão "Excluir" (apenas Cancelar/Inutilizar/Estornar).
 - [ ] *(Se houver migração de Excel/legado)* Wizard prevê *dry-run*, erros por linha, `legacy_code` e rollback.
